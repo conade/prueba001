@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario</title>
+        
+    </head>
+    
+    <body>
+        <form id="datos">
+            <input type="text" id="nombre" placeholder="Escriba su nombre"><br><br>
+            <input type="text" id="apellido" placeholder="Escriba su apellido"><br><br>
+            <label for="">Correo:</label>
+            <input type="email" id="correo"><br><br>
+            <label for="">Edad:</label>
+            <input type="number" id="edad"><br><br>
+            <label for="">Escolaridad:</label><br>
+            <select name="" id="escolaridad">
+                <option value=""></option>
+                <option value="primaria">Primaria</option>
+                <option value="secundaria">Secundaria</option>
+                <option value="universitario">Universitario</option>
+            </select><br><br>
+            <label for="">Perfil:</label><br>
+            <textarea name="" id="perfil" cols="30" rows="5"></textarea><br><br>
+            <button type="submit">Enviar</button>
+        </form>
+        
+        <div id="resultado">
+            Datos personales:<br>
+            <span id="contenido"></span>
+        </div>
+
+        <script>
+            document.getElementById('datos').addEventListener('submit', function(event){
+                event.preventDefault(); //Sirve para que no se borre la pantalla
+
+                //Capturar valores en variables
+                var nombre = document.getElementById('nombre').value;
+                var apellido = document.getElementById('apellido').value;
+                var correo = document.getElementById('correo').value;
+                var edad = document.getElementById('edad').value;
+                var escolaridad = document.getElementById('escolaridad').value;
+                var perfil = document.getElementById('perfil').value;
+
+                var mensaje =
+                    `
+                    <b>Nombre completo:</b> ${nombre} ${apellido} <br>
+                    <b>Correo:</b> ${correo} <br>
+                    <b>Edad:</b> ${edad} <br>
+                    <b>Escolaridad:</b> ${escolaridad} <br>
+                    <b>Perfil:</b> ${perfil}
+                    `
+                ;
+                document.getElementById('contenido').innerHTML = mensaje;
+            });
+        </script>
+    </body>
+</html>

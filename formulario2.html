@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario Local</title>
+        <!-- Estilo simple para el mensaje de resultado -->
+        <link rel="stylesheet" href="css/estilos.css">
+    </head>
+    <body>
+
+        <h2>Formulario de Registro</h2>
+
+        <form id="miFormulario">
+            
+            <label for="nombre">Nombre:</label><br>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <label for="apellido">Apellido:</label><br>
+            <input type="text" id="apellido" name="apellido" required><br><br>
+
+            <label for="correo">Correo Electrónico:</label><br>
+            <input type="email" id="correo" name="correo" required><br><br>
+
+            <label for="edad">Edad:</label><br>
+            <input type="number" id="edad" name="edad" min="0" required><br><br>
+
+            <p>Selecciona tu género:</p>
+            <select name="genero" id="genero">
+                <option value="No especificado"></option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="LGTBIQ+">LGTBIQ+</option>
+            </select>
+
+            <p>Preferencia de tiempo libre:</p>
+            <input type="radio" id="leer" name="preferencia" value="Leer">
+            <label for="leer">Leer</label><br>
+            <input type="radio" id="caminar" name="preferencia" value="Caminar">
+            <label for="caminar">Caminar</label><br>
+            <input type="radio" id="musica" name="preferencia" value="Escuchar música">
+            <label for="musica">Escuchar música</label><br><br>
+
+            <label for="descripcion">Defínete a ti mismo:</label><br>
+            <textarea id="descripcion" name="descripcion" rows="4" cols="50"></textarea><br><br>
+
+            <button type="submit">Visualizar Datos</button>
+        </form>
+
+        <div id="resultado">
+            <strong>Datos capturados:</strong><br>
+            <span id="res_texto"></span>
+        </div>
+
+        <script src="js/programa.js"></script>
+
+    </body>
+</html>
